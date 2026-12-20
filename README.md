@@ -2,7 +2,7 @@
 
 기계설계와 제조 현장에서 자주 쓰는 계산기 4종을 한 페이지에 모은 무료 정적 웹 도구입니다. 100% 브라우저에서 동작하며 입력값을 서버로 전송하지 않습니다.
 
-**라이브 주소:** https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/
+**라이브 주소:** https://eng.rttp.kr/
 
 ## 제공 계산기
 
