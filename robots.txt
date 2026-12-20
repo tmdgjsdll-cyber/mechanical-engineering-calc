@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/sitemap.xml

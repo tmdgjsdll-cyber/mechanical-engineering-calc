@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공식·현장 팁 가이드 — 단위 변환·미터 나사·ISO 공차·중량 | 기계설계 현장 계산기</title>
+<meta name="description" content="기계설계 현장 계산기 4종의 공식과 현장 팁을 정리한 가이드. 압력·토크·출력 단위 환산 기준값, 미터 나사(M3~M30) 피치와 탭 드릴 계산, ISO 286 IT 공차와 H7/g6·H7/p6 끼워맞춤 읽는 법, 판재·환봉·파이프 재질별 중량 공식.">
+<meta name="keywords" content="단위환산 공식, MPa bar kgf/cm2, 미터나사 피치표, 탭드릴 계산 공식, ISO 286 공차, H7 g6 틈새 계산, 판재 중량 공식, 환봉 중량 공식, 파이프 중량 공식">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/guide.html">
+<meta name="google-adsense-account" content="ca-pub-4256517596046842">
+<meta property="og:type" content="article">
+<meta property="og:title" content="기계설계 계산기 공식·현장 팁 가이드">
+<meta property="og:description" content="단위 변환, 미터 나사, ISO 공차·끼워맞춤, 재질별 중량 계산의 공식과 현장 팁.">
+<meta property="og:url" content="https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/guide.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "기계설계 계산기 공식·현장 팁 가이드",
+  "description": "단위 변환, 미터 나사 규격·탭 드릴, ISO 286 공차와 끼워맞춤, 판재·환봉·파이프 중량 공식과 현장 팁.",
+  "inLanguage": "ko",
+  "mainEntityOfPage": "https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/guide.html",
+  "author": { "@type": "Organization", "name": "기계설계 현장 계산기" },
+  "publisher": { "@type": "Organization", "name": "기계설계 현장 계산기" }
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark">⚙</span><span>기계설계 현장 계산기</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#calc">계산기</a>
+      <a href="guide.html">공식·현장 팁</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">가이드</span>
+    <h1>계산기 공식·현장 팁 가이드</h1>
+    <p class="lead">네 가지 계산기가 쓰는 공식과, 현장에서 실수하기 쉬운 부분을 정리했습니다.</p>
+  </div>
+</section>
+
+<main class="container">
+  <article class="section prose">
+
+    <h2 id="unit">1. 단위 변환 — 꼭 외워 두면 좋은 기준값</h2>
+    <h3>압력</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>기준</th><th class="r">MPa</th><th class="r">bar</th><th class="r">kgf/cm²</th><th class="r">psi</th><th class="r">atm</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 MPa</strong></td><td class="r">1</td><td class="r">10</td><td class="r">10.1972</td><td class="r">145.038</td><td class="r">9.86923</td></tr>
+          <tr><td><strong>1 kgf/cm²</strong></td><td class="r">0.0980665</td><td class="r">0.980665</td><td class="r">1</td><td class="r">14.2233</td><td class="r">0.967841</td></tr>
+          <tr><td><strong>1 bar</strong></td><td class="r">0.1</td><td class="r">1</td><td class="r">1.01972</td><td class="r">14.5038</td><td class="r">0.986923</td></tr>
+          <tr><td><strong>1 psi</strong></td><td class="r">0.00689476</td><td class="r">0.0689476</td><td class="r">0.0703070</td><td class="r">1</td><td class="r">0.0680459</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>현장에서 유압 게이지가 <strong>kgf/cm²</strong> 단위라면 MPa 값에 약 10.2를 곱하면 됩니다(100 kgf/cm² ≈ 9.81 MPa). 반대로 도면·카탈로그의 MPa 값을 kgf/cm²로 바꿀 때는 10.197을 곱합니다.</p>
+
+    <h3>토크</h3>
+    <ul>
+      <li>1 kgf·m = 9.80665 N·m → <strong>N·m ≈ kgf·m × 10</strong>으로 어림하면 빠르지만, 볼트 규정 토크처럼 정확해야 할 때는 9.81을 곱하세요.</li>
+      <li>1 lbf·ft = 1.35582 N·m, 1 lbf·in = 0.112985 N·m.</li>
+      <li>렌치 길이로 어림하기: 토크(N·m) ≈ 힘(N) × 렌치 길이(m). 30cm 렌치로 20kg 힘(약 196N)을 주면 약 59 N·m입니다.</li>
+    </ul>
+
+    <h3>출력</h3>
+    <ul>
+      <li>1 PS(미터마력) = 735.49875 W, 1 hp(영국마력) = 745.69987 W — 약 1.4% 차이가 납니다.</li>
+      <li>1 kW = 1.35962 PS = 1.34102 hp.</li>
+      <li>모터 출력(kW)에서 토크(N·m) 어림: 토크 ≈ 9550 × 출력(kW) ÷ 회전수(rpm).</li>
+    </ul>
+
+    <h2 id="screw">2. 미터 나사 — 피치·탭 드릴·렌치 치수</h2>
+    <p>미터 보통나사(굵은나사)는 호칭의 첫 숫자가 나사산 바깥지름(mm)입니다. M8이면 바깥지름 8mm, 표준 피치 1.25mm입니다.</p>
+    <div class="callout">
+      <strong>탭 드릴 공식:</strong> 탭 드릴 직경 ≈ 호칭 − 피치.<br>
+      예) M6 → 6 − 1.0 = 5.0mm, M8 → 8 − 1.25 = 6.75 → 6.8mm 드릴, M10 → 8.5mm, M12 → 10.2mm.
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>규격</th><th class="r">표준 피치</th><th class="r">탭 드릴</th><th class="r">육각볼트 대변</th><th class="r">육각 소켓 렌치</th></tr></thead>
+        <tbody>
+          <tr><td><strong>M3</strong></td><td class="r">0.5</td><td class="r">2.5</td><td class="r">5.5</td><td class="r">2.5</td></tr>
+          <tr><td><strong>M4</strong></td><td class="r">0.7</td><td class="r">3.3</td><td class="r">7</td><td class="r">3</td></tr>
+          <tr><td><strong>M5</strong></td><td class="r">0.8</td><td class="r">4.2</td><td class="r">8</td><td class="r">4</td></tr>
+          <tr><td><strong>M6</strong></td><td class="r">1.0</td><td class="r">5.0</td><td class="r">10</td><td class="r">5</td></tr>
+          <tr><td><strong>M8</strong></td><td class="r">1.25</td><td class="r">6.8</td><td class="r">13</td><td class="r">6</td></tr>
+          <tr><td><strong>M10</strong></td><td class="r">1.5</td><td class="r">8.5</td><td class="r">16</td><td class="r">8</td></tr>
+          <tr><td><strong>M12</strong></td><td class="r">1.75</td><td class="r">10.2</td><td class="r">18</td><td class="r">10</td></tr>
+          <tr><td><strong>M16</strong></td><td class="r">2.0</td><td class="r">14.0</td><td class="r">24</td><td class="r">14</td></tr>
+          <tr><td><strong>M20</strong></td><td class="r">2.5</td><td class="r">17.5</td><td class="r">30</td><td class="r">17</td></tr>
+          <tr><td><strong>M24</strong></td><td class="r">3.0</td><td class="r">21.0</td><td class="r">36</td><td class="r">19</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>전체 M3~M30 표와 검색은 <a href="index.html#calc">계산기 페이지의 ‘미터 나사 규격’ 탭</a>에서 볼 수 있습니다.</p>
+    <h3>현장 팁</h3>
+    <ul>
+      <li><strong>스테인리스(SUS)·고장력강</strong>은 소성 변형이 커서 표준 드릴로 탭이 끼거나 부러지기 쉽습니다. 드릴을 0.05~0.1mm 키우고(<a href="index.html#calc">계산기 상세 카드</a>의 탭 드릴은 일반강 기준), 탭 윤활제를 쓰세요.</li>
+      <li><strong>맑은 구멍(관통 구멍)</strong>은 ISO 273 보통 구멍을, 위치 공차가 큰 조립은 거친 구멍을 사용합니다. 예: M8 보통 구멍 9.0mm, 거친 구멍 10mm.</li>
+      <li><strong>육각볼트 대변</strong>은 ISO 4014/4032 기준입니다. 오래된 국내 도면·부품은 구 DIN/KS 기준으로 대변이 1~2mm 큰 경우가 있으니(예: M10 구 기준 17mm) 실물 볼트 머리로 확인하세요.</li>
+      <li><strong>나사 체결 깊이</strong>는 강 기준 나사 지름의 1.0~1.5배, 알루미늄·주철은 1.5~2배를 확보하면 나사산 파손을 줄입니다.</li>
+    </ul>
+
+    <h2 id="iso">3. ISO IT 기본 공차와 끼워맞춤 읽는 법</h2>
+    <p>도면의 <strong>Ø20 H7/g6</strong>은 이렇게 읽습니다.</p>
+    <ul>
+      <li><strong>Ø20</strong> — 호칭 치수 20mm</li>
+      <li><strong>H7</strong> — 구멍(대문자)의 공차. H는 아래 편차 EI = 0인 구멍 기준, 7은 IT7 등급</li>
+      <li><strong>g6</strong> — 축(소문자)의 공차. g는 축 기본 편차, 6은 IT6 등급</li>
+    </ul>
+    <p>공차 등급 숫자가 작을수록 정밀합니다(IT5가 가장 정밀, IT12로 갈수록 헐거움). 같은 호칭 치수에서 공차 폭은 IT6 &lt; IT7 &lt; IT8 순으로 커집니다.</p>
+    <h3>계산 순서 (예: Ø20 H7/g6)</h3>
+    <ol>
+      <li>Ø20은 ISO 286 치수 구간 <strong>18 초과 ~ 30mm</strong>에 속합니다.</li>
+      <li>이 구간의 IT7 = 21µm, IT6 = 13µm.</li>
+      <li>구멍 H7: EI = 0, ES = +21µm → Ø20.000 ~ Ø20.021mm</li>
+      <li>축 g 기본 편차 es = −7µm, ei = es − IT6 = −20µm → Ø19.980 ~ Ø19.993mm</li>
+      <li>최소 틈새 = EI − es = 0 − (−7) = 7µm, 최대 틈새 = ES − ei = 21 − (−20) = 41µm → 틈새 끼워맞춤</li>
+    </ol>
+    <div class="callout">
+      <strong>끼워맞춤 판정:</strong> 최소 틈새(EI − es) ≥ 0이면 틈새 끼워맞춤, 최대 틈새(ES − ei) ≤ 0이면 억지 끼워맞춤, 둘 사이면 중간 끼워맞춤입니다.
+    </div>
+    <h3>대표 끼워맞춤 용도</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>끼워맞춤</th><th>종류</th><th>대표 용도</th></tr></thead>
+        <tbody>
+          <tr><td>H7/h6</td><td>틈새 (최소 0)</td><td>기준 끼워맞춤, 위치 결정이 필요한 교환 부품</td></tr>
+          <tr><td>H7/g6</td><td>틈새</td><td>미끄럼 끼워맞춤, 손으로 조립·분해하는 축/보스</td></tr>
+          <tr><td>H7/f7</td><td>틈새</td><td>윤활이 필요한 미끄럼 베어링·부싱</td></tr>
+          <tr><td>H7/js6</td><td>중간</td><td>키·핀으로 위치를 잡고 분해가 드문 부품</td></tr>
+          <tr><td>H7/k6</td><td>중간</td><td>베어링 내륜, 가볍게 두드려 조립하는 부품</td></tr>
+          <tr><td>H7/m6</td><td>중간~약 억지</td><td>기어·풀리 허브, 프레스로 누르는 부품</td></tr>
+          <tr><td>H7/p6</td><td>억지</td><td>압입 부싱·링, 확실히 고정해야 하는 부품</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>계산기는 <a href="index.html#calc">ISO 공차·끼워맞춤 탭</a>에서 호칭 치수와 끼워맞춤을 고르면 치수 한계, 틈새/억지량, 해당 구간의 IT4~IT12 표를 함께 보여 줍니다.</p>
+
+    <h2 id="weight">4. 판재·환봉·파이프 중량 계산</h2>
+    <p>기본 공식은 하나입니다. <strong>중량(kg) = 부피(cm³) × 밀도(g/cm³) ÷ 1,000</strong></p>
+    <ul>
+      <li><strong>판재(평판)</strong>: 부피 = 가로(mm) × 세로(mm) × 두께(mm) ÷ 1,000</li>
+      <li><strong>환봉</strong>: 부피 = π × 지름² ÷ 4 × 길이(mm) ÷ 1,000</li>
+      <li><strong>파이프</strong>: 부피 = π × (외경² − 내경²) ÷ 4 × 길이(mm) ÷ 1,000, 내경 = 외경 − 2 × 두께</li>
+    </ul>
+    <h3>계산 예시 (SS400, 7.85 g/cm³)</h3>
+    <ul>
+      <li>판재 100 × 200 × 5mm → 부피 100cm³ → 100 × 7.85 ÷ 1,000 = <strong>0.785 kg</strong></li>
+      <li>환봉 Ø20 × 1,000mm → 단면적 314.16mm², 부피 314.16cm³ → <strong>2.466 kg</strong> (2.466 kg/m)</li>
+      <li>파이프 25A(외경 34.0 × t 3.2) × 1,000mm → 내경 27.6mm, 단면적 309.6mm² → <strong>2.431 kg/m</strong></li>
+    </ul>
+    <h3>현장 팁</h3>
+    <ul>
+      <li>발주 수량은 이론 중량에 <strong>재고 오차·절단 손실 1~3%</strong>를 더해 잡으면 부족을 줄입니다.</li>
+      <li>합금·제조사·두께에 따라 밀도는 ±1~2% 차이가 납니다. 정밀한 중량이 필요하면 거래처에 실제 단위중량을 확인하세요.</li>
+      <li>중량이 커지면 운송비·크레인 용량·지게차 하중도 같이 확인해야 합니다. 100kg이 넘으면 2인 운반·장비를 계획하세요.</li>
+      <li>단가가 kg당인지 개당인지 확인하고, kg당 단가일 때는 계산한 중량과 곱해 비교하세요.</li>
+    </ul>
+
+    <div class="callout">계산기로 바로 이동: <a href="index.html#calc"><strong>단위 변환 · 미터 나사 · ISO 공차 · 중량 계산 →</strong></a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">기계설계 현장 계산기</div>
+        <div>브라우저에서 바로 쓰는 무료 기계설계·현장 계산 도구</div>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html#calc">계산기</a>
+        <a href="guide.html">공식·현장 팁</a>
+        <a href="about.html">소개</a>
+        <a href="contact.html">문의</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      본 사이트의 내용은 일반적인 규격표·공식을 정리한 참고 자료이며, 실제 설계·가공·발주 시에는 KS/ISO 규격 원문과 제조사 카탈로그를 확인하세요.<br>
+      © 2026 기계설계 현장 계산기 · 본 사이트는 Google AdSense 광고를 게재할 수 있습니다.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

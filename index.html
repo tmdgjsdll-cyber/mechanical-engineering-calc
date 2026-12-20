@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기계설계·현장 단위·볼트/공차 계산기 | 단위변환·미터나사·ISO 공차·재질 중량 무료 계산</title>
+<meta name="description" content="기계설계와 제조 현장에서 자주 쓰는 무료 계산기 4종: 길이·압력·토크·출력 단위 변환, 미터 나사(M3~M30) 피치·탭 드릴·육각볼트 치수표, ISO IT 기본 공차와 H7/g6·H7/h6·H7/p6 끼워맞춤 계산, SS400·SUS304·AL6061 판재·환봉·파이프 중량 계산. 설치 없이 브라우저에서 바로 사용.">
+<meta name="keywords" content="단위변환 계산기, MPa bar 변환, kgf/cm2 MPa, 토크 단위환산, 미터나사 규격표, 탭드릴 직경, M8 피치, 육각볼트 렌치 치수, ISO 공차, IT 기본공차, H7 g6 끼워맞춤, H7 p6, 기계설계 계산기, 판재 중량 계산, 환봉 중량, 파이프 중량, SS400 SUS304 밀도">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/">
+<meta name="google-adsense-account" content="ca-pub-4256517596046842">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="기계설계 현장 계산기">
+<meta property="og:title" content="기계설계·현장 단위·볼트/공차 계산기">
+<meta property="og:description" content="단위변환, 미터 나사 규격·탭드릴, ISO IT 공차·끼워맞춤, 재질별 판재·환봉·파이프 중량을 브라우저에서 무료로 계산.">
+<meta property="og:url" content="https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "기계설계·현장 단위·볼트/공차 계산기",
+  "url": "https://tmdgjsdll-cyber.github.io/mechanical-engineering-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "inLanguage": "ko",
+  "description": "길이·압력·토크·출력 단위 변환, 미터 나사(M3~M30) 규격·탭 드릴·육각볼트 치수표, ISO IT 기본 공차와 끼워맞춤 계산, 판재·환봉·파이프 재질별 중량 계산기를 제공하는 무료 웹 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "MPa와 bar, kgf/cm²는 어떻게 변환하나요?", "acceptedAnswer": { "@type": "Answer", "text": "1 MPa = 10 bar = 약 10.197 kgf/cm²입니다. 반대로 1 bar = 0.1 MPa, 1 kgf/cm² = 0.0980665 MPa입니다. 현장에서 흔히 쓰는 100 kgf/cm²는 약 9.81 MPa입니다." } },
+    { "@type": "Question", "name": "탭 드릴 직경은 어떻게 정하나요?", "acceptedAnswer": { "@type": "Answer", "text": "일반적으로 탭 드릴 직경 = 나사 호칭 − 피치입니다. 예를 들어 M8(피치 1.25)은 8 − 1.25 = 6.75mm이므로 6.8mm 드릴을 사용합니다. 스테인리스나 고강도 재질은 탭 파손을 줄이기 위해 0.05~0.1mm 큰 드릴을 쓰기도 하며, 정밀한 값은 탭 제조사 카탈로그를 확인하세요." } },
+    { "@type": "Question", "name": "H7/g6와 H7/h6는 어떤 차이가 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "둘 다 구멍이 H7인 틈새 끼워맞춤입니다. H7/h6는 축의 최대 치수가 호칭 치수와 같아 최소 틈새가 0인 반면, H7/g6는 축을 더 작게 가공해 항상 약간의 틈새가 생기며 손으로 조립·분해하기 쉬운 미끄럼 끼워맞춤입니다." } },
+    { "@type": "Question", "name": "IT 공차란 무엇이고 IT7은 어떤 의미인가요?", "acceptedAnswer": { "@type": "Answer", "text": "IT(International Tolerance) 등급은 ISO 286에서 정한 기본 공차 등급으로, 같은 호칭 치수에서 IT5부터 IT12까지 갈수록 공차 폭이 커집니다. IT7은 일반 기계 가공에서 흔히 쓰는 정밀도이며, 호칭 치수 30mm 기준 IT7 공차는 21µm입니다." } },
+    { "@type": "Question", "name": "판재·환봉·파이프 중량은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "부피(cm³) × 밀도(g/cm³) ÷ 1000 = 중량(kg)입니다. 판재는 가로×세로×두께(mm³)를 1000으로 나눠 cm³로 만들고, 환봉은 π×지름²÷4×길이, 파이프는 π×(외경²−내경²)÷4×길이로 부피를 구합니다." } },
+    { "@type": "Question", "name": "계산 결과를 실제 발주나 도면에 그대로 써도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 도구의 값은 일반적으로 널리 쓰이는 규격표와 공식을 바탕으로 한 참고용 계산입니다. 실제 설계·발주·가공 전에는 KS/ISO 규격 원문, KS B ISO 286 공차표, 자재 카탈로그와 도면 요구 공차를 반드시 확인하세요." } },
+    { "@type": "Question", "name": "입력한 값이 서버로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 이용자의 브라우저 안에서만 처리되며 어떤 값도 서버로 전송되지 않습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">⚙</span>
+      <span>기계설계 현장 계산기</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc">계산기</a>
+      <a href="guide.html">공식·현장 팁</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">무료 · 설치 없음 · 100% 브라우저 계산</span>
+    <h1>기계설계·현장 단위·볼트/공차 계산기</h1>
+    <p class="lead">현장과 설계실에서 가장 자주 찾는 4가지 계산을 한 페이지에 모았습니다. 단위 변환, 미터 나사(M3~M30) 규격과 탭 드릴, ISO IT 공차·끼워맞춤, 재질별 판재·환봉·파이프 중량을 바로 계산하세요.</p>
+    <ul class="hero-points">
+      <li>① 길이·압력·토크·출력 단위 변환</li>
+      <li>② 미터 나사 M3~M30 치수표</li>
+      <li>③ ISO IT 공차·끼워맞춤 계산</li>
+      <li>④ 판재·환봉·파이프 중량 계산</li>
+    </ul>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- ===== 광고 자리 (AdSense 승인 후 활성화) =====
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4256517596046842" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ================================================= -->
+
+  <section class="section" id="calc">
+    <div class="calc-tabs" role="tablist" aria-label="계산기 선택">
+      <button type="button" class="calc-tab active" role="tab" aria-selected="true" data-tab="unit"><span class="ico">🔁</span>단위 변환</button>
+      <button type="button" class="calc-tab" role="tab" aria-selected="false" data-tab="screw"><span class="ico">🔩</span>미터 나사 규격</button>
+      <button type="button" class="calc-tab" role="tab" aria-selected="false" data-tab="iso"><span class="ico">📐</span>ISO 공차·끼워맞춤</button>
+      <button type="button" class="calc-tab" role="tab" aria-selected="false" data-tab="weight"><span class="ico">⚖️</span>재질별 중량</button>
+    </div>
+
+    <!-- ================= ① 단위 변환 ================= -->
+    <div class="calc-panel active" id="panel-unit" role="tabpanel">
+      <div class="card panel-card">
+        <div class="panel-head">
+          <h2>① 길이·압력·토크·출력 단위 변환기</h2>
+          <span class="tag">mm ↔ inch · MPa ↔ bar ↔ kgf/cm² · N·m ↔ kgf·m</span>
+        </div>
+        <div class="segmented" id="unitCats" role="group" aria-label="단위 종류">
+          <button type="button" class="active" data-cat="length">길이</button>
+          <button type="button" data-cat="pressure">압력</button>
+          <button type="button" data-cat="torque">토크</button>
+          <button type="button" data-cat="power">출력</button>
+        </div>
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="field">
+            <label for="unitValue">변환할 값</label>
+            <input type="number" id="unitValue" value="1" step="any" inputmode="decimal" placeholder="값을 입력하세요">
+          </div>
+          <div class="field">
+            <label for="unitFrom">입력 단위</label>
+            <select id="unitFrom"></select>
+          </div>
+        </div>
+        <div class="conv-list" id="convList" aria-live="polite"></div>
+        <div class="formula" id="unitFormula"></div>
+      </div>
+    </div>
+
+    <!-- ================= ② 미터 나사 ================= -->
+    <div class="calc-panel" id="panel-screw" role="tabpanel">
+      <div class="card panel-card">
+        <div class="panel-head">
+          <h2>② 미터 나사(M3~M30) 규격·탭 드릴·육각볼트 치수</h2>
+          <span class="tag">미터 보통나사(굵은나사) 기준</span>
+        </div>
+        <div class="form-grid" style="max-width:420px;">
+          <div class="field">
+            <label for="screwSelect">규격 빠른 조회</label>
+            <select id="screwSelect"></select>
+          </div>
+        </div>
+        <div class="detail-grid" id="screwDetail" aria-live="polite"></div>
+
+        <div class="table-tools">
+          <label for="screwSearch" class="visually-hidden">규격 검색</label>
+          <input type="text" id="screwSearch" placeholder="검색: M8, 10, 6.8 …">
+          <span class="table-note" style="margin:0;">표의 행을 클릭해도 위 상세 조회가 바뀝니다.</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="screwTable">
+            <thead>
+              <tr>
+                <th class="c">규격</th>
+                <th class="r">표준 피치<br>(mm)</th>
+                <th class="r">탭 드릴<br>(mm)</th>
+                <th class="r">보통 구멍<br>ISO 273 (mm)</th>
+                <th class="r">거친 구멍<br>ISO 273 (mm)</th>
+                <th class="r">육각볼트<br>대변 (mm)</th>
+                <th class="r">육각 머리<br>높이 (mm)</th>
+                <th class="r">육각 너트<br>높이 (mm)</th>
+                <th class="r">육각 소켓<br>렌치 (mm)</th>
+              </tr>
+            </thead>
+            <tbody id="screwTableBody"></tbody>
+          </table>
+        </div>
+        <p class="table-note">※ 탭 드릴 = 호칭 − 피치(일반강·알루미늄 기준). 육각볼트 치수는 ISO 4014/4032(구 DIN 931/933) 기준이며, 구 KS 규격은 대변이 1~2mm 큰 경우가 있습니다. 육각 소켓 렌치는 DIN 912 기준입니다. 스테인리스·고강도 재질은 탭 제조사 권장 드릴을 확인하세요.</p>
+      </div>
+    </div>
+
+    <!-- ================= ③ ISO 공차/끼워맞춤 ================= -->
+    <div class="calc-panel" id="panel-iso" role="tabpanel">
+      <div class="card panel-card">
+        <div class="panel-head">
+          <h2>③ ISO IT 기본 공차 · 끼워맞춤 계산기</h2>
+          <span class="tag">ISO 286 · 구멍 기준(H) 끼워맞춤</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="isoNominal">호칭 치수 (mm)</label>
+            <input type="number" id="isoNominal" value="20" min="0.001" max="500" step="any" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="isoFit">끼워맞춤 (구멍 / 축)</label>
+            <select id="isoFit">
+              <option value="H7/h6">H7/h6 — 기준 끼워맞춤(틈새 0~)</option>
+              <option value="H7/g6" selected>H7/g6 — 미끄럼 끼워맞춤</option>
+              <option value="H7/f7">H7/f7 — 헐거운 끼워맞춤</option>
+              <option value="H7/e8">H7/e8 — 매우 헐거운 끼워맞춤</option>
+              <option value="H7/js6">H7/js6 — 중간 끼워맞춤</option>
+              <option value="H7/k6">H7/k6 — 중간 끼워맞춤(경미)</option>
+              <option value="H7/m6">H7/m6 — 중간 끼워맞춤(약간 억지)</option>
+              <option value="H7/n6">H7/n6 — 억지 끼워맞춤(경압입)</option>
+              <option value="H7/p6">H7/p6 — 억지 끼워맞춤(압입)</option>
+              <option value="H8/h9">H8/h9 — 헐거운 기준 끼워맞춤</option>
+              <option value="H8/f7">H8/f7 — 헐거운 끼워맞춤</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="isoGrade">기본 공차 등급 (IT)</label>
+            <select id="isoGrade">
+              <option value="IT4">IT4</option>
+              <option value="IT5">IT5</option>
+              <option value="IT6" selected>IT6</option>
+              <option value="IT7">IT7</option>
+              <option value="IT8">IT8</option>
+              <option value="IT9">IT9</option>
+              <option value="IT10">IT10</option>
+              <option value="IT11">IT11</option>
+              <option value="IT12">IT12</option>
+            </select>
+          </div>
+        </div>
+        <div class="quick-btns">
+          <span class="qlabel">자주 쓰는 예:</span>
+          <button type="button" class="chip" data-iso="10|H7/h6">Ø10 H7/h6</button>
+          <button type="button" class="chip" data-iso="20|H7/g6">Ø20 H7/g6</button>
+          <button type="button" class="chip" data-iso="30|H7/p6">Ø30 H7/p6</button>
+          <button type="button" class="chip" data-iso="50|H7/k6">Ø50 H7/k6</button>
+          <button type="button" class="chip" data-iso="25|H7/js6">Ø25 H7/js6</button>
+        </div>
+
+        <div class="warn" id="isoWarn" hidden></div>
+
+        <div class="result-hero" id="isoHero">
+          <div>
+            <div class="rh-label" id="isoHeroLabel">끼워맞춤</div>
+            <div class="rh-value" id="isoHeroValue">—</div>
+          </div>
+          <div class="rh-sub" id="isoHeroSub"></div>
+        </div>
+
+        <div class="result-grid" id="isoTiles"></div>
+
+        <div class="formula" id="isoFormula"></div>
+
+        <h3 style="margin:18px 0 4px; font-size:1rem; color:#223a5c;" id="isoItTitle">이 치수의 IT 기본 공차 (µm)</h3>
+        <div class="table-wrap">
+          <table class="data-table" id="isoItTable">
+            <thead>
+              <tr><th>IT4</th><th>IT5</th><th>IT6</th><th>IT7</th><th>IT8</th><th>IT9</th><th>IT10</th><th>IT11</th><th>IT12</th></tr>
+            </thead>
+            <tbody id="isoItBody"></tbody>
+          </table>
+        </div>
+        <p class="table-note">※ ISO 286-1/2 공차표 기준(0.5~500mm 구간). µm = 0.001mm. js는 ±IT/2 대칭 공차입니다. 실제 도면·가공 전에는 KS B ISO 286 원문 표와 대조하세요.</p>
+      </div>
+    </div>
+
+    <!-- ================= ④ 중량 계산 ================= -->
+    <div class="calc-panel" id="panel-weight" role="tabpanel">
+      <div class="card panel-card">
+        <div class="panel-head">
+          <h2>④ 판재·환봉·파이프 재질별 중량 계산기</h2>
+          <span class="tag">SS400 · SUS304 · AL6061 외</span>
+        </div>
+        <div class="segmented" id="shapeBtns" role="group" aria-label="형상 선택">
+          <button type="button" class="active" data-shape="plate">판재 (평판)</button>
+          <button type="button" data-shape="rod">환봉 (원형봉)</button>
+          <button type="button" data-shape="pipe">파이프 (배관)</button>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="field">
+            <label for="weightMaterial">재질 (밀도)</label>
+            <select id="weightMaterial"></select>
+          </div>
+          <div class="field" id="customDensityField" hidden>
+            <label for="customDensity">직접 입력 밀도 <span class="unit-hint">(g/cm³)</span></label>
+            <input type="number" id="customDensity" value="7.85" step="any" min="0.01" inputmode="decimal">
+          </div>
+        </div>
+
+        <!-- 판재 -->
+        <div class="shape-fields" id="shape-plate">
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field"><label for="plateW">가로 <span class="unit-hint">(mm)</span></label><input type="number" id="plateW" value="100" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="plateL">세로(길이) <span class="unit-hint">(mm)</span></label><input type="number" id="plateL" value="200" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="plateT">두께 <span class="unit-hint">(mm)</span></label><input type="number" id="plateT" value="5" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="plateQty">수량 <span class="unit-hint">(개)</span></label><input type="number" id="plateQty" value="1" step="1" min="1" inputmode="numeric"></div>
+          </div>
+        </div>
+
+        <!-- 환봉 -->
+        <div class="shape-fields" id="shape-rod" hidden>
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field"><label for="rodD">지름 <span class="unit-hint">(mm)</span></label><input type="number" id="rodD" value="20" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="rodL">길이 <span class="unit-hint">(mm)</span></label><input type="number" id="rodL" value="1000" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="rodQty">수량 <span class="unit-hint">(개)</span></label><input type="number" id="rodQty" value="1" step="1" min="1" inputmode="numeric"></div>
+          </div>
+        </div>
+
+        <!-- 파이프 -->
+        <div class="shape-fields" id="shape-pipe" hidden>
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field"><label for="pipePreset">호칭경 빠른 선택 (SGP 참고값)</label>
+              <select id="pipePreset">
+                <option value="">직접 입력</option>
+                <option value="21.7|2.8">15A (외경 21.7 × t 2.8)</option>
+                <option value="27.2|2.8">20A (외경 27.2 × t 2.8)</option>
+                <option value="34.0|3.2">25A (외경 34.0 × t 3.2)</option>
+                <option value="42.7|3.2">32A (외경 42.7 × t 3.2)</option>
+                <option value="48.6|3.5">40A (외경 48.6 × t 3.5)</option>
+                <option value="60.5|3.8">50A (외경 60.5 × t 3.8)</option>
+                <option value="76.3|4.2">65A (외경 76.3 × t 4.2)</option>
+                <option value="89.1|4.2">80A (외경 89.1 × t 4.2)</option>
+                <option value="114.3|4.5">100A (외경 114.3 × t 4.5)</option>
+              </select>
+            </div>
+            <div class="field"><label for="pipeOD">외경 <span class="unit-hint">(mm)</span></label><input type="number" id="pipeOD" value="34.0" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="pipeT">두께 <span class="unit-hint">(mm)</span></label><input type="number" id="pipeT" value="3.2" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="pipeL">길이 <span class="unit-hint">(mm)</span></label><input type="number" id="pipeL" value="1000" step="any" min="0" inputmode="decimal"></div>
+            <div class="field"><label for="pipeQty">수량 <span class="unit-hint">(개)</span></label><input type="number" id="pipeQty" value="1" step="1" min="1" inputmode="numeric"></div>
+          </div>
+        </div>
+
+        <div class="warn" id="weightWarn" hidden></div>
+
+        <div class="result-hero">
+          <div>
+            <div class="rh-label">1개당 중량</div>
+            <div class="rh-value"><span id="weightUnit">—</span><small>kg</small></div>
+          </div>
+          <div class="rh-sub" id="weightHeroSub"></div>
+        </div>
+
+        <div class="result-grid" id="weightTiles"></div>
+        <div class="formula" id="weightFormula"></div>
+
+        <h3 style="margin:18px 0 4px; font-size:1rem; color:#223a5c;">재질별 밀도 참고표 (g/cm³)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>재질</th><th>기호/규격</th><th class="r">밀도 (g/cm³)</th><th>주요 용도</th></tr></thead>
+            <tbody id="densityTable"></tbody>
+          </table>
+        </div>
+        <p class="table-note">※ 밀도는 대표값이며 합금 성분·제조사·제품 두께에 따라 ±1~2% 차이가 있습니다. 파이프 호칭경 치수는 KS D 3507 SGP 배관 기준 참고값입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 광고 자리 2 =====
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4256517596046842" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ============================== -->
+
+  <section class="section" id="guide-preview">
+    <h2 class="section-title">계산기별 공식과 현장 팁</h2>
+    <p class="section-sub">각 계산기가 어떤 공식을 쓰는지, 현장에서 무엇을 주의해야 하는지 정리했습니다.</p>
+    <div class="guide-grid">
+      <article class="guide-card card">
+        <h3>단위 변환 핵심 값</h3>
+        <p>1 MPa = 10 bar = 10.197 kgf/cm² = 145.038 psi. 1 kgf·m = 9.80665 N·m. 1 PS = 0.7355 kW. 헷갈리는 기준값만 정리했습니다.</p>
+        <a class="more" href="guide.html#unit">자세히 보기 →</a>
+      </article>
+      <article class="guide-card card">
+        <h3>미터 나사·탭 드릴</h3>
+        <p>탭 드릴 ≈ 호칭 − 피치. M6 → 5.0mm, M8 → 6.8mm, M10 → 8.5mm. 스테인리스는 0.05~0.1mm 큰 드릴과 윤활이 탭 파손을 줄입니다.</p>
+        <a class="more" href="guide.html#screw">자세히 보기 →</a>
+      </article>
+      <article class="guide-card card">
+        <h3>ISO 공차 읽는 법</h3>
+        <p>H7/g6에서 H는 구멍 기준, 7은 구멍 공차 등급, g는 축 기본 편차, 6은 축 공차 등급입니다. H7은 아래 편차가 0인 구멍입니다.</p>
+        <a class="more" href="guide.html#iso">자세히 보기 →</a>
+      </article>
+      <article class="guide-card card">
+        <h3>중량 계산과 발주</h3>
+        <p>중량(kg) = 부피(cm³) × 밀도 ÷ 1000. 판재는 가로×세로×두께, 환봉은 π/4×d²×L. 발주 시 재고 오차 1~2%와 절단 손실을 더해 잡습니다.</p>
+        <a class="more" href="guide.html#weight">자세히 보기 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>MPa와 bar, kgf/cm²는 어떻게 변환하나요?</summary>
+        <div class="faq-a"><p>1 MPa = 10 bar = 약 10.197 kgf/cm²입니다. 반대로 1 bar = 0.1 MPa, 1 kgf/cm² = 0.0980665 MPa입니다. 현장에서 흔히 쓰는 100 kgf/cm²는 약 9.81 MPa입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>탭 드릴 직경은 어떻게 정하나요?</summary>
+        <div class="faq-a"><p>일반적으로 탭 드릴 직경 = 나사 호칭 − 피치입니다. 예를 들어 M8(피치 1.25)은 8 − 1.25 = 6.75mm이므로 6.8mm 드릴을 사용합니다. 스테인리스나 고강도 재질은 탭 파손을 줄이기 위해 0.05~0.1mm 큰 드릴을 쓰기도 하며, 정밀한 값은 탭 제조사 카탈로그를 확인하세요.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>H7/g6와 H7/h6는 어떤 차이가 있나요?</summary>
+        <div class="faq-a"><p>둘 다 구멍이 H7인 틈새 끼워맞춤입니다. H7/h6는 축의 최대 치수가 호칭 치수와 같아 최소 틈새가 0인 반면, H7/g6는 축을 더 작게 가공해 항상 약간의 틈새가 생기며 손으로 조립·분해하기 쉬운 미끄럼 끼워맞춤입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>IT 공차란 무엇이고 IT7은 어떤 의미인가요?</summary>
+        <div class="faq-a"><p>IT(International Tolerance) 등급은 ISO 286에서 정한 기본 공차 등급으로, 같은 호칭 치수에서 IT5부터 IT12까지 갈수록 공차 폭이 커집니다. IT7은 일반 기계 가공에서 흔히 쓰는 정밀도이며, 호칭 치수 30mm 기준 IT7 공차는 21µm입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>판재·환봉·파이프 중량은 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>부피(cm³) × 밀도(g/cm³) ÷ 1000 = 중량(kg)입니다. 판재는 가로×세로×두께(mm³)를 1000으로 나눠 cm³로 만들고, 환봉은 π×지름²÷4×길이, 파이프는 π×(외경²−내경²)÷4×길이로 부피를 구합니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>계산 결과를 실제 발주나 도면에 그대로 써도 되나요?</summary>
+        <div class="faq-a"><p>이 도구의 값은 일반적으로 널리 쓰이는 규격표와 공식을 바탕으로 한 참고용 계산입니다. 실제 설계·발주·가공 전에는 KS/ISO 규격 원문, KS B ISO 286 공차표, 자재 카탈로그와 도면 요구 공차를 반드시 확인하세요.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 값이 서버로 전송되나요?</summary>
+        <div class="faq-a"><p>아니요. 모든 계산은 이용자의 브라우저 안에서만 처리되며 어떤 값도 서버로 전송되지 않습니다.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">기계설계 현장 계산기</div>
+        <div>브라우저에서 바로 쓰는 무료 기계설계·현장 계산 도구</div>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="#calc">계산기</a>
+        <a href="guide.html">공식·현장 팁</a>
+        <a href="about.html">소개</a>
+        <a href="contact.html">문의</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      본 사이트의 계산 결과는 일반적인 규격표와 공식을 바탕으로 한 참고 자료이며, 실제 설계·가공·발주 시에는 KS/ISO 규격 원문과 제조사 카탈로그를 확인하세요. 모든 계산은 이용자의 브라우저에서만 처리됩니다.<br>
+      © 2026 기계설계 현장 계산기 · 본 사이트는 Google AdSense 광고를 게재할 수 있습니다.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
