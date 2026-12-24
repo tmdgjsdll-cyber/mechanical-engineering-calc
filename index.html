@@ -27,6 +27,7 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -65,13 +66,20 @@
       <span class="brand-mark">⚙</span>
       <span>기계설계 현장 계산기</span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#calc">계산기</a>
-      <a href="guide.html">공식·현장 팁</a>
-      <a href="#faq">FAQ</a>
-      <a href="about.html">소개</a>
-      <a href="contact.html">문의</a>
-    </nav>
+    <div class="header-right">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#calc">계산기</a>
+        <a href="guide.html">공식·현장 팁</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="contact.html">문의</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 

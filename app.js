@@ -6,14 +6,15 @@
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
+  var t = function (key, vars) { return (window.RTTP_I18N ? window.RTTP_I18N.t(key, vars) : key); };
 
   function showToast(msg) {
-    var t = $("toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add("show");
+    var toastEl = $("toast");
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
     clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    showToast._timer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
   }
 
   /* =========================================================
@@ -87,7 +88,8 @@
     length: {
       name: "길이",
       base: "m",
-      formula: "<div class=\"formula-title\">길이 기준값</div>1 inch = 25.4 mm, 1 ft = 304.8 mm = 12 in, 1 yd = 0.9144 m, 1 mile = 1,609.344 m. 기준 단위는 미터(m)입니다.",
+      formulaTitle: "길이 기준값",
+      formula: "1 inch = 25.4 mm, 1 ft = 304.8 mm = 12 in, 1 yd = 0.9144 m, 1 mile = 1,609.344 m. 기준 단위는 미터(m)입니다.",
       units: [
         { abbr: "mm", label: "밀리미터", f: 0.001 },
         { abbr: "cm", label: "센티미터", f: 0.01 },
@@ -103,7 +105,8 @@
     pressure: {
       name: "압력",
       base: "Pa",
-      formula: "<div class=\"formula-title\">압력 기준값</div>1 MPa = 10 bar = 10.1972 kgf/cm² = 145.038 psi = 9.86923 atm. 1 kgf/cm² = 98,066.5 Pa, 1 bar = 100,000 Pa, 1 atm = 101,325 Pa. 기준 단위는 파스칼(Pa)입니다.",
+      formulaTitle: "압력 기준값",
+      formula: "1 MPa = 10 bar = 10.1972 kgf/cm² = 145.038 psi = 9.86923 atm. 1 kgf/cm² = 98,066.5 Pa, 1 bar = 100,000 Pa, 1 atm = 101,325 Pa. 기준 단위는 파스칼(Pa)입니다.",
       units: [
         { abbr: "MPa", label: "메가파스칼", f: 1000000 },
         { abbr: "kPa", label: "킬로파스칼", f: 1000 },
@@ -120,7 +123,8 @@
     torque: {
       name: "토크",
       base: "N·m",
-      formula: "<div class=\"formula-title\">토크 기준값</div>1 kgf·m = 9.80665 N·m, 1 kgf·cm = 0.0980665 N·m, 1 lbf·ft = 1.35582 N·m, 1 lbf·in = 0.112985 N·m. 기준 단위는 뉴턴미터(N·m)입니다.",
+      formulaTitle: "토크 기준값",
+      formula: "1 kgf·m = 9.80665 N·m, 1 kgf·cm = 0.0980665 N·m, 1 lbf·ft = 1.35582 N·m, 1 lbf·in = 0.112985 N·m. 기준 단위는 뉴턴미터(N·m)입니다.",
       units: [
         { abbr: "N·m", label: "뉴턴미터", f: 1 },
         { abbr: "N·mm", label: "뉴턴밀리미터", f: 0.001 },
@@ -134,7 +138,8 @@
     power: {
       name: "출력",
       base: "W",
-      formula: "<div class=\"formula-title\">출력 기준값</div>1 PS(미터마력) = 735.49875 W, 1 hp(영국마력) = 745.69987 W, 1 kW = 1.34102 hp = 1.35962 PS, 1 kgf·m/s = 9.80665 W, 1 kcal/h = 1.163 W, 1 BTU/h = 0.293071 W. 기준 단위는 와트(W)입니다.",
+      formulaTitle: "출력 기준값",
+      formula: "1 PS(미터마력) = 735.49875 W, 1 hp(영국마력) = 745.69987 W, 1 kW = 1.34102 hp = 1.35962 PS, 1 kgf·m/s = 9.80665 W, 1 kcal/h = 1.163 W, 1 BTU/h = 0.293071 W. 기준 단위는 와트(W)입니다.",
       units: [
         { abbr: "W", label: "와트", f: 1 },
         { abbr: "kW", label: "킬로와트", f: 1000 },
@@ -151,18 +156,23 @@
 
   var unitCat = "length";
 
-  function renderUnitSelect(cat) {
+  function renderUnitSelect(cat, keepValue) {
     var data = UNIT_DATA[cat];
     var sel = $("unitFrom");
+    var prev = sel.value;
     sel.innerHTML = "";
     data.units.forEach(function (u) {
       var opt = document.createElement("option");
       opt.value = u.abbr;
-      opt.textContent = u.label + " (" + u.abbr + ")";
+      opt.textContent = t(u.label) + " (" + u.abbr + ")";
       sel.appendChild(opt);
     });
-    // 기본 입력 단위: defaults[0]
+    // 기본 입력 단위: defaults[0] (언어만 바뀔 땐 선택값 유지)
     sel.value = data.defaults[0];
+    if (keepValue && prev) {
+      var hasPrev = data.units.some(function (u) { return u.abbr === prev; });
+      if (hasPrev) sel.value = prev;
+    }
     if (sel.selectedIndex < 0) sel.selectedIndex = 0;
     // 예시 값: 압력이면 1 MPa, 나머지는 1
     if ($("unitValue").value === "" || $("unitValue").value === "1") {
@@ -188,7 +198,7 @@
       item.className = "conv-item" + (u === fromUnit ? " src" : "");
       var unitRow = document.createElement("div");
       unitRow.className = "ci-unit";
-      unitRow.innerHTML = "<span>" + u.label + "</span><span class=\"abbr\">" + u.abbr + "</span>";
+      unitRow.innerHTML = "<span>" + t(u.label) + "</span><span class=\"abbr\">" + u.abbr + "</span>";
       var valRow = document.createElement("div");
       valRow.className = "ci-val";
       valRow.textContent = fmtNum(result, 7);
@@ -196,7 +206,7 @@
       item.appendChild(valRow);
       list.appendChild(item);
     });
-    $("unitFormula").innerHTML = data.formula;
+    $("unitFormula").innerHTML = '<div class="formula-title">' + t(data.formulaTitle) + '</div>' + t(data.formula);
   }
 
   function bindUnits() {
@@ -239,13 +249,17 @@
     return (Math.round(n * 1000) / 1000).toString();
   }
 
+  function screwOptionText(s) {
+    return t("{size} (피치 {pitch}mm · 탭 드릴 {tap}mm)", { size: s.size, pitch: numText(s.pitch), tap: numText(s.tap) });
+  }
+
   function initScrewUI() {
     var sel = $("screwSelect");
     sel.innerHTML = "";
     SCREWS.forEach(function (s) {
       var opt = document.createElement("option");
       opt.value = s.size;
-      opt.textContent = s.size + " (피치 " + numText(s.pitch) + "mm · 탭 드릴 " + numText(s.tap) + "mm)";
+      opt.textContent = screwOptionText(s);
       sel.appendChild(opt);
     });
     sel.value = "M8";
@@ -268,14 +282,14 @@
     if (!s) return;
     var box = $("screwDetail");
     var cards = [
-      ["규격 (호칭)", s.size, ""],
-      ["표준 피치", numText(s.pitch), "mm"],
-      ["탭 드릴 직경", numText(s.tap), "mm"],
-      ["보통 구멍 (ISO 273)", numText(s.fine), "mm"],
-      ["육각볼트 대변", numText(s.af), "mm"],
-      ["육각 머리 높이", numText(s.headH), "mm"],
-      ["육각 너트 높이", numText(s.nutH), "mm"],
-      ["육각 소켓 렌치", numText(s.key), "mm"]
+      [t("규격 (호칭)"), s.size, ""],
+      [t("표준 피치"), numText(s.pitch), "mm"],
+      [t("탭 드릴 직경"), numText(s.tap), "mm"],
+      [t("보통 구멍 (ISO 273)"), numText(s.fine), "mm"],
+      [t("육각볼트 대변"), numText(s.af), "mm"],
+      [t("육각 머리 높이"), numText(s.headH), "mm"],
+      [t("육각 너트 높이"), numText(s.nutH), "mm"],
+      [t("육각 소켓 렌치"), numText(s.key), "mm"]
     ];
     box.innerHTML = cards.map(function (c) {
       return '<div class="detail-item"><div class="di-label">' + c[0] + '</div><div class="di-value">' + c[1] + (c[2] ? '<small>' + c[2] + '</small>' : '') + '</div></div>';
@@ -311,9 +325,20 @@
       tbody.appendChild(tr);
     });
     if (!tbody.children.length) {
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#8a97a8;">검색 결과가 없습니다.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#8a97a8;">' + t("검색 결과가 없습니다.") + '</td></tr>';
     }
     highlightScrewRow($("screwSelect").value);
+  }
+
+  function refreshScrewTexts() {
+    var sel = $("screwSelect");
+    var cur = sel.value;
+    for (var i = 0; i < sel.options.length && i < SCREWS.length; i++) {
+      sel.options[i].textContent = screwOptionText(SCREWS[i]);
+    }
+    sel.value = cur;
+    renderScrewDetail(cur);
+    renderScrewTable();
   }
 
   /* =========================================================
@@ -385,7 +410,7 @@
       "H8/h9": "헐거운 기준 끼워맞춤",
       "H8/f7": "헐거운 끼워맞춤"
     };
-    return map[name] || "";
+    return map[name] ? t(map[name]) : "";
   }
 
   function fmtMicron(v) {
@@ -408,8 +433,8 @@
     var idx = isoRangeIndex(d);
     if (idx === -1) {
       warn.hidden = false;
-      warn.textContent = "호칭 치수는 0.5mm 이상 500mm 이하로 입력해 주세요. (ISO 286 표 범위)";
-      $("isoHeroLabel").textContent = "끼워맞춤";
+      warn.textContent = t("호칭 치수는 0.5mm 이상 500mm 이하로 입력해 주세요. (ISO 286 표 범위)");
+      $("isoHeroLabel").textContent = t("끼워맞춤");
       $("isoHeroValue").textContent = "—";
       $("isoHeroSub").textContent = "";
       $("isoTiles").innerHTML = "";
@@ -426,10 +451,10 @@
 
     if (SHAFT_MAX_RANGE_INDEX[shaftLetter] !== undefined && idx > SHAFT_MAX_RANGE_INDEX[shaftLetter]) {
       warn.hidden = false;
-      warn.textContent = "선택한 끼워맞춤(" + fitStr + ")의 축 기본 편차표는 Ø250mm 이하 구간만 제공합니다. 더 큰 치수는 KS B ISO 286 원문 표를 확인하세요.";
+      warn.textContent = t("선택한 끼워맞춤({fit})의 축 기본 편차표는 Ø250mm 이하 구간만 제공합니다. 더 큰 치수는 KS B ISO 286 원문 표를 확인하세요.", { fit: fitStr });
     } else if (shaftLetter === "k" && shaftGrade > 7) {
       warn.hidden = false;
-      warn.textContent = "k 축의 기본 편차는 일반적으로 IT4~IT7 등급에 적용됩니다. 결과는 참고용으로만 사용하세요.";
+      warn.textContent = t("k 축의 기본 편차는 일반적으로 IT4~IT7 등급에 적용됩니다. 결과는 참고용으로만 사용하세요.");
     } else {
       warn.hidden = true;
       warn.textContent = "";
@@ -443,7 +468,7 @@
     else if (shaftLetter === "js") { es = shaftIT / 2; ei = -shaftIT / 2; }
     else if (SHAFT_ES[shaftLetter]) { es = SHAFT_ES[shaftLetter][idx]; ei = es - shaftIT; }
     else if (SHAFT_EI[shaftLetter]) { ei = SHAFT_EI[shaftLetter][idx]; es = ei + shaftIT; }
-    else { warn.hidden = false; warn.textContent = "지원하지 않는 축 기호입니다."; return; }
+    else { warn.hidden = false; warn.textContent = t("지원하지 않는 축 기호입니다."); return; }
 
     var holeMin = d + EIh / 1000, holeMax = d + ESh / 1000;
     var shaftMin = d + ei / 1000, shaftMax = d + es / 1000;
@@ -451,38 +476,38 @@
     var minClear = EIh - es;   // 최소 틈새 (µm), 음수면 억지
 
     var fitType, typeKey;
-    if (minClear >= 0) { fitType = "틈새 끼워맞춤"; typeKey = "clearance"; }
-    else if (maxClear <= 0) { fitType = "억지 끼워맞춤"; typeKey = "interference"; }
-    else { fitType = "중간 끼워맞춤"; typeKey = "transition"; }
+    if (minClear >= 0) { fitType = t("틈새 끼워맞춤"); typeKey = "clearance"; }
+    else if (maxClear <= 0) { fitType = t("억지 끼워맞춤"); typeKey = "interference"; }
+    else { fitType = t("중간 끼워맞춤"); typeKey = "transition"; }
 
     $("isoHeroLabel").textContent = "Ø" + fmtNum(d) + " mm · " + fitStr + " · " + fitType;
 
     var heroValue;
     if (typeKey === "clearance") {
-      heroValue = "최소 틈새 " + fmtMicron(minClear) + " ~ 최대 틈새 " + fmtMicron(maxClear);
+      heroValue = t("최소 틈새 {min} ~ 최대 틈새 {max}", { min: fmtMicron(minClear), max: fmtMicron(maxClear) });
     } else if (typeKey === "interference") {
-      heroValue = "최소 억지 " + fmtMicron(-maxClear) + " ~ 최대 억지 " + fmtMicron(-minClear);
+      heroValue = t("최소 억지 {min} ~ 최대 억지 {max}", { min: fmtMicron(-maxClear), max: fmtMicron(-minClear) });
     } else {
-      heroValue = "최대 틈새 " + fmtMicron(maxClear) + " / 최대 억지 " + fmtMicron(-minClear);
+      heroValue = t("최대 틈새 {c} / 최대 억지 {i}", { c: fmtMicron(maxClear), i: fmtMicron(-minClear) });
     }
     $("isoHeroValue").textContent = heroValue;
-    $("isoHeroSub").textContent = fitNameDesc(fitStr) + " · 치수 구간 " + ISO_RANGES[idx].label + " mm";
+    $("isoHeroSub").textContent = t("{desc} · 치수 구간 {range} mm", { desc: fitNameDesc(fitStr), range: t(ISO_RANGES[idx].label) });
 
     var tiles = [
-      { label: "구멍 H" + holeGrade + " 최소", value: "Ø" + fmtMM(holeMin), sub: fmtMicron(EIh) },
-      { label: "구멍 H" + holeGrade + " 최대", value: "Ø" + fmtMM(holeMax), sub: fmtMicron(ESh) },
-      { label: "축 " + shaftLetter + shaftGrade + " 최소", value: "Ø" + fmtMM(shaftMin), sub: fmtMicron(ei) },
-      { label: "축 " + shaftLetter + shaftGrade + " 최대", value: "Ø" + fmtMM(shaftMax), sub: fmtMicron(es) }
+      { label: t("구멍 H{grade} 최소", { grade: holeGrade }), value: "Ø" + fmtMM(holeMin), sub: fmtMicron(EIh) },
+      { label: t("구멍 H{grade} 최대", { grade: holeGrade }), value: "Ø" + fmtMM(holeMax), sub: fmtMicron(ESh) },
+      { label: t("축 {letter}{grade} 최소", { letter: shaftLetter, grade: shaftGrade }), value: "Ø" + fmtMM(shaftMin), sub: fmtMicron(ei) },
+      { label: t("축 {letter}{grade} 최대", { letter: shaftLetter, grade: shaftGrade }), value: "Ø" + fmtMM(shaftMax), sub: fmtMicron(es) }
     ];
     if (typeKey === "clearance") {
-      tiles.push({ label: "최소 틈새", value: fmtMicron(minClear), sub: "EI − es", hl: true });
-      tiles.push({ label: "최대 틈새", value: fmtMicron(maxClear), sub: "ES − ei", hl: true });
+      tiles.push({ label: t("최소 틈새"), value: fmtMicron(minClear), sub: "EI − es", hl: true });
+      tiles.push({ label: t("최대 틈새"), value: fmtMicron(maxClear), sub: "ES − ei", hl: true });
     } else if (typeKey === "interference") {
-      tiles.push({ label: "최소 억지량", value: fmtMicron(-maxClear), sub: "ei − ES", hl: true });
-      tiles.push({ label: "최대 억지량", value: fmtMicron(-minClear), sub: "es − EI", hl: true });
+      tiles.push({ label: t("최소 억지량"), value: fmtMicron(-maxClear), sub: "ei − ES", hl: true });
+      tiles.push({ label: t("최대 억지량"), value: fmtMicron(-minClear), sub: "es − EI", hl: true });
     } else {
-      tiles.push({ label: "최대 틈새", value: fmtMicron(maxClear), sub: "ES − ei", hl: true });
-      tiles.push({ label: "최대 억지량", value: fmtMicron(-minClear), sub: "es − EI", hl: true });
+      tiles.push({ label: t("최대 틈새"), value: fmtMicron(maxClear), sub: "ES − ei", hl: true });
+      tiles.push({ label: t("최대 억지량"), value: fmtMicron(-minClear), sub: "es − EI", hl: true });
     }
     $("isoTiles").innerHTML = tiles.map(function (t) {
       return '<div class="result-tile' + (t.hl ? ' hl' : '') + '"><div class="rt-label">' + t.label + '</div><div class="rt-value">' + t.value + ' <small>' + t.sub + '</small></div></div>';
@@ -490,25 +515,22 @@
 
     var calcLine;
     if (typeKey === "clearance") {
-      calcLine = "최소 틈새 = EI − es = (" + fmtNum(EIh) + ") − (" + fmtNum(es) + ") = " + fmtMicron(minClear) + " ≥ 0 → 틈새 끼워맞춤<br>" +
-                 "최대 틈새 = ES − ei = (" + fmtNum(ESh) + ") − (" + fmtNum(ei) + ") = " + fmtMicron(maxClear);
+      calcLine = t("최소 틈새 = EI − es = ({ei}) − ({es}) = {min} ≥ 0 → 틈새 끼워맞춤<br>최대 틈새 = ES − ei = ({ES}) − ({ei}) = {max}", { ei: fmtNum(EIh), es: fmtNum(es), min: fmtMicron(minClear), ES: fmtNum(ESh), max: fmtMicron(maxClear) });
     } else if (typeKey === "interference") {
-      calcLine = "최소 억지 = ei − ES = (" + fmtNum(ei) + ") − (" + fmtNum(ESh) + ") = " + fmtMicron(ei - ESh) + " > 0 → 억지 끼워맞춤<br>" +
-                 "최대 억지 = es − EI = (" + fmtNum(es) + ") − (" + fmtNum(EIh) + ") = " + fmtMicron(es - EIh);
+      calcLine = t("최소 억지 = ei − ES = ({ei}) − ({ES}) = {min} > 0 → 억지 끼워맞춤<br>최대 억지 = es − EI = ({es}) − ({EI}) = {max}", { ei: fmtNum(ei), ES: fmtNum(ESh), min: fmtMicron(ei - ESh), es: fmtNum(es), EI: fmtNum(EIh), max: fmtMicron(es - EIh) });
     } else {
-      calcLine = "최소 틈새 = EI − es = " + fmtMicron(minClear) + " (< 0), 최대 틈새 = ES − ei = " + fmtMicron(maxClear) + " (> 0) → 중간 끼워맞춤<br>" +
-                 "최대 억지 = es − EI = " + fmtMicron(es - EIh) + ", 최대 틈새 = ES − ei = " + fmtMicron(maxClear);
+      calcLine = t("최소 틈새 = EI − es = {min} (< 0), 최대 틈새 = ES − ei = {max} (> 0) → 중간 끼워맞춤<br>최대 억지 = es − EI = {i}, 최대 틈새 = ES − ei = {c}", { min: fmtMicron(minClear), max: fmtMicron(maxClear), i: fmtMicron(es - EIh), c: fmtMicron(maxClear) });
     }
 
     $("isoFormula").innerHTML =
-      '<div class="formula-title">계산 과정 (ISO 286, 단위 µm)</div>' +
-      "치수 구간: " + ISO_RANGES[idx].label + " mm<br>" +
-      "구멍 H" + holeGrade + ": EI = " + fmtNum(EIh) + ", ES = " + fmtMicron(ESh) + " (IT" + holeGrade + " = " + holeIT + " µm)<br>" +
-      "축 " + shaftLetter + shaftGrade + ": es = " + fmtMicron(es) + ", ei = " + fmtMicron(ei) + " (IT" + shaftGrade + " = " + shaftIT + " µm)<br>" +
+      '<div class="formula-title">' + t("계산 과정 (ISO 286, 단위 µm)") + '</div>' +
+      t("치수 구간: {range} mm", { range: t(ISO_RANGES[idx].label) }) + "<br>" +
+      t("구멍 H{grade}: EI = {EI}, ES = {ES} (IT{grade} = {it} µm)", { grade: holeGrade, EI: fmtNum(EIh), ES: fmtMicron(ESh), it: holeIT }) + "<br>" +
+      t("축 {letter}{grade}: es = {es}, ei = {ei} (IT{grade} = {it} µm)", { letter: shaftLetter, grade: shaftGrade, es: fmtMicron(es), ei: fmtMicron(ei), it: shaftIT }) + "<br>" +
       calcLine;
 
     // IT 기본 공차 표 (선택 등급 강조)
-    $("isoItTitle").textContent = "이 치수 구간(" + ISO_RANGES[idx].label + " mm)의 IT 기본 공차 (µm)";
+    $("isoItTitle").textContent = t("이 치수 구간({range} mm)의 IT 기본 공차 (µm)", { range: t(ISO_RANGES[idx].label) });
     $("isoItBody").innerHTML = "<tr>" + Object.keys(IT).map(function (k) {
       var val = IT[k][idx];
       var on = k === gradeSel;
@@ -555,13 +577,24 @@
 
   var weightShape = "plate";
 
+  function materialOptionText(m) {
+    return t(m.name) + (m.density !== null ? " — " + m.density.toFixed(2) + " g/cm³" : "");
+  }
+
+  function renderDensityTable() {
+    var dtable = $("densityTable");
+    dtable.innerHTML = MATERIALS.filter(function (m) { return m.density !== null; }).map(function (m) {
+      return "<tr" + (m.key === "SS400" ? ' class="hit"' : '') + "><td><strong>" + (/[\uac00-\ud7a3]/.test(m.key) ? t(m.key) : m.key) + "</strong></td><td>" + t(m.name) + "</td><td class=\"r\">" + m.density.toFixed(2) + "</td><td>" + t(m.use) + "</td></tr>";
+    }).join("");
+  }
+
   function initWeightUI() {
     var sel = $("weightMaterial");
     sel.innerHTML = "";
     MATERIALS.forEach(function (m) {
       var opt = document.createElement("option");
       opt.value = m.key;
-      opt.textContent = m.name + (m.density !== null ? " — " + m.density.toFixed(2) + " g/cm³" : "");
+      opt.textContent = materialOptionText(m);
       sel.appendChild(opt);
     });
     sel.value = "SS400";
@@ -570,10 +603,7 @@
       calcWeight();
     });
 
-    var dtable = $("densityTable");
-    dtable.innerHTML = MATERIALS.filter(function (m) { return m.density !== null; }).map(function (m) {
-      return "<tr" + (m.key === "SS400" ? ' class="hit"' : '') + "><td><strong>" + m.key + "</strong></td><td>" + m.name + "</td><td class=\"r\">" + m.density.toFixed(2) + "</td><td>" + m.use + "</td></tr>";
-    }).join("");
+    renderDensityTable();
 
     $("shapeBtns").addEventListener("click", function (e) {
       var btn = e.target.closest("button[data-shape]");
@@ -638,11 +668,11 @@
       area = W * L;
       vol = (W * L * T) / 1000;
       areaM2 = (W * L) / 1000000;
-      shapeLabel = "판재";
-      dimText = fmtNum(W) + " × " + fmtNum(L) + " × " + fmtNum(T) + " mm × " + qty + "개";
-      formulaLines.push("단면적(면적) = " + fmtNum(W) + " × " + fmtNum(L) + " = " + fmtNum(area) + " mm² (" + fmtNum(areaM2, 5) + " m²)");
-      formulaLines.push("부피 = " + fmtNum(W) + " × " + fmtNum(L) + " × " + fmtNum(T) + " ÷ 1,000 = " + fmtNum(vol) + " cm³");
-      tiles.push({ label: "면적 (1개)", value: fmtNum(areaM2, 5) + " <small>m²</small>" });
+      shapeLabel = t("판재");
+      dimText = t("{dims} mm × {qty}개", { dims: fmtNum(W) + " × " + fmtNum(L) + " × " + fmtNum(T), qty: qty });
+      formulaLines.push(t("단면적(면적) = {w} × {l} = {area} mm² ({m2} m²)", { w: fmtNum(W), l: fmtNum(L), area: fmtNum(area), m2: fmtNum(areaM2, 5) }));
+      formulaLines.push(t("부피 = {w} × {l} × {t} ÷ 1,000 = {vol} cm³", { w: fmtNum(W), l: fmtNum(L), t: fmtNum(T), vol: fmtNum(vol) }));
+      tiles.push({ label: t("면적 (1개)"), value: fmtNum(areaM2, 5) + " <small>m²</small>" });
     } else if (weightShape === "rod") {
       var D = positiveOrZero(parseVal($("rodD")));
       var Lr = positiveOrZero(parseVal($("rodL")));
@@ -650,30 +680,30 @@
       area = Math.PI * D * D / 4;
       vol = area * Lr / 1000;
       kgPerM = area * dens / 1000;
-      shapeLabel = "환봉";
-      dimText = "Ø" + fmtNum(D) + " × " + fmtNum(Lr) + " mm × " + qty + "개";
-      formulaLines.push("단면적 = π × " + fmtNum(D) + "² ÷ 4 = " + fmtNum(area) + " mm²");
-      formulaLines.push("부피 = " + fmtNum(area) + " × " + fmtNum(Lr) + " ÷ 1,000 = " + fmtNum(vol) + " cm³");
-      tiles.push({ label: "단면적", value: fmtNum(area) + " <small>mm²</small>" });
+      shapeLabel = t("환봉");
+      dimText = t("Ø{d} × {l} mm × {qty}개", { d: fmtNum(D), l: fmtNum(Lr), qty: qty });
+      formulaLines.push(t("단면적 = π × {d}² ÷ 4 = {area} mm²", { d: fmtNum(D), area: fmtNum(area) }));
+      formulaLines.push(t("부피 = {area} × {l} ÷ 1,000 = {vol} cm³", { area: fmtNum(area), l: fmtNum(Lr), vol: fmtNum(vol) }));
+      tiles.push({ label: t("단면적"), value: fmtNum(area) + " <small>mm²</small>" });
     } else {
       var OD = positiveOrZero(parseVal($("pipeOD")));
-      var t = positiveOrZero(parseVal($("pipeT")));
+      var thk = positiveOrZero(parseVal($("pipeT")));
       var Lp = positiveOrZero(parseVal($("pipeL")));
       qty = Math.max(1, Math.floor(positiveOrZero(parseVal($("pipeQty"))) || 1));
-      var ID = OD - 2 * t;
+      var ID = OD - 2 * thk;
       if (OD > 0 && ID <= 0) {
         warn.hidden = false;
-        warn.textContent = "두께가 외경의 절반 이상입니다. 외경과 두께를 다시 확인해 주세요.";
+        warn.textContent = t("두께가 외경의 절반 이상입니다. 외경과 두께를 다시 확인해 주세요.");
         ID = 0;
       }
       area = Math.PI * (OD * OD - Math.max(ID, 0) * Math.max(ID, 0)) / 4;
       vol = area * Lp / 1000;
       kgPerM = area * dens / 1000;
-      shapeLabel = "파이프";
-      dimText = "외경 " + fmtNum(OD) + " × t " + fmtNum(t) + " (내경 " + fmtNum(Math.max(ID, 0)) + ") × " + fmtNum(Lp) + " mm × " + qty + "개";
-      formulaLines.push("단면적 = π × (" + fmtNum(OD) + "² − " + fmtNum(Math.max(ID, 0)) + "²) ÷ 4 = " + fmtNum(area) + " mm²");
-      formulaLines.push("부피 = " + fmtNum(area) + " × " + fmtNum(Lp) + " ÷ 1,000 = " + fmtNum(vol) + " cm³");
-      tiles.push({ label: "단면적", value: fmtNum(area) + " <small>mm²</small>" });
+      shapeLabel = t("파이프");
+      dimText = t("외경 {od} × t {t} (내경 {id}) × {l} mm × {qty}개", { od: fmtNum(OD), t: fmtNum(thk), id: fmtNum(Math.max(ID, 0)), l: fmtNum(Lp), qty: qty });
+      formulaLines.push(t("단면적 = π × ({od}² − {id}²) ÷ 4 = {area} mm²", { od: fmtNum(OD), id: fmtNum(Math.max(ID, 0)), area: fmtNum(area) }));
+      formulaLines.push(t("부피 = {area} × {l} ÷ 1,000 = {vol} cm³", { area: fmtNum(area), l: fmtNum(Lp), vol: fmtNum(vol) }));
+      tiles.push({ label: t("단면적"), value: fmtNum(area) + " <small>mm²</small>" });
     }
 
     var unitW = vol * dens / 1000;      // kg
@@ -681,27 +711,27 @@
 
     if (dens <= 0) {
       warn.hidden = false;
-      warn.textContent = "재질의 밀도를 확인해 주세요. 직접 입력 밀도는 0보다 커야 합니다.";
+      warn.textContent = t("재질의 밀도를 확인해 주세요. 직접 입력 밀도는 0보다 커야 합니다.");
     }
 
     $("weightUnit").textContent = fmtNum(unitW, 6);
-    $("weightHeroSub").textContent = shapeLabel + " · " + mat.name.split(" ")[0] + " (" + fmtNum(dens, 4) + " g/cm³) · " + dimText;
+    $("weightHeroSub").textContent = shapeLabel + " · " + t(mat.name).split(" ")[0] + " (" + fmtNum(dens, 4) + " g/cm³) · " + dimText;
 
     var outTiles = tiles.slice();
-    outTiles.push({ label: "1개 부피", value: fmtNum(vol) + " <small>cm³</small>" });
+    outTiles.push({ label: t("1개 부피"), value: fmtNum(vol) + " <small>cm³</small>" });
     if (kgPerM !== null) {
-      outTiles.push({ label: "길이당 중량", value: fmtNum(kgPerM) + " <small>kg/m</small>" });
+      outTiles.push({ label: t("길이당 중량"), value: fmtNum(kgPerM) + " <small>kg/m</small>" });
     }
-    outTiles.push({ label: "총 중량 (" + qty + "개)", value: fmtNum(totalW, 6) + " <small>kg</small>", hl: true });
-    outTiles.push({ label: "총 부피 (" + qty + "개)", value: fmtNum(vol * qty) + " <small>cm³</small>" });
+    outTiles.push({ label: t("총 중량 ({qty}개)", { qty: qty }), value: fmtNum(totalW, 6) + " <small>kg</small>", hl: true });
+    outTiles.push({ label: t("총 부피 ({qty}개)", { qty: qty }), value: fmtNum(vol * qty) + " <small>cm³</small>" });
 
     $("weightTiles").innerHTML = outTiles.map(function (tl) {
       return '<div class="result-tile' + (tl.hl ? ' hl' : '') + '"><div class="rt-label">' + tl.label + '</div><div class="rt-value">' + tl.value + '</div></div>';
     }).join("");
 
-    formulaLines.push("1개 중량 = " + fmtNum(vol) + " cm³ × " + fmtNum(dens, 4) + " g/cm³ ÷ 1,000 = " + fmtNum(unitW, 6) + " kg");
-    if (qty > 1) formulaLines.push("총 중량 = " + fmtNum(unitW, 6) + " kg × " + qty + "개 = " + fmtNum(totalW, 6) + " kg");
-    $("weightFormula").innerHTML = '<div class="formula-title">계산 과정 (부피 cm³ × 밀도 g/cm³ ÷ 1,000 = kg)</div>' + formulaLines.join("<br>");
+    formulaLines.push(t("1개 중량 = {vol} cm³ × {dens} g/cm³ ÷ 1,000 = {w} kg", { vol: fmtNum(vol), dens: fmtNum(dens, 4), w: fmtNum(unitW, 6) }));
+    if (qty > 1) formulaLines.push(t("총 중량 = {w} kg × {qty}개 = {total} kg", { w: fmtNum(unitW, 6), qty: qty, total: fmtNum(totalW, 6) }));
+    $("weightFormula").innerHTML = '<div class="formula-title">' + t("계산 과정 (부피 cm³ × 밀도 g/cm³ ÷ 1,000 = kg)") + '</div>' + formulaLines.join("<br>");
 
     // 밀도표 강조
     document.querySelectorAll("#densityTable tr").forEach(function (tr, i) {
@@ -710,9 +740,28 @@
     });
   }
 
+  function refreshWeightTexts() {
+    var sel = $("weightMaterial");
+    var cur = sel.value;
+    for (var i = 0; i < sel.options.length && i < MATERIALS.length; i++) {
+      sel.options[i].textContent = materialOptionText(MATERIALS[i]);
+    }
+    sel.value = cur;
+    renderDensityTable();
+    calcWeight();
+  }
+
   /* =========================================================
      초기화
      ========================================================= */
+  function rerenderLang() {
+    renderUnitSelect(unitCat, true);
+    calcUnits();
+    refreshScrewTexts();
+    computeIso();
+    refreshWeightTexts();
+  }
+
   function init() {
     bindTabs();
     bindUnits();
@@ -723,6 +772,7 @@
     computeIso();
     initWeightUI();
     calcWeight();
+    if (window.RTTP_I18N) window.RTTP_I18N.onChange(rerenderLang);
   }
 
   if (document.readyState === "loading") {
